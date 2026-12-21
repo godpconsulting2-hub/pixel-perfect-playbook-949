@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Site copy and data (steps, features, FAQs, plans, contact details, team, photos) live in `src/content/`; pages and components read from there. Why: the owner fills in placeholders (prices, contacts, team) without touching layout code.
+- Shared page sections live in `src/components/site/`; the header, footer and "Get the app" block are rendered once in `src/routes/__root.tsx`. Why: every page keeps the same calls to action and emergency note.
+- FAQs use native `<details>` (not the Radix accordion). Why: answers must be in the server-rendered HTML for search engines.
