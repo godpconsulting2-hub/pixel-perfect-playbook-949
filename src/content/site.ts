@@ -22,6 +22,9 @@ export const contact = {
   phone: "",
 };
 
+/** The line that sits under the logo. */
+export const tagline = "Care in your hand";
+
 export const links = {
   privacy: "https://telemedicine.goserp.co.uk/privacy/",
   deleteAccount: "https://telemedicine.goserp.co.uk/delete-account/",

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
-import { contact, links, nav } from "@/content/site";
+import { contact, links, nav, tagline } from "@/content/site";
 
 import { Wordmark } from "./Brand";
 import { EmergencyNote } from "./EmergencyNote";
@@ -15,7 +15,7 @@ export function SiteFooter() {
         <div className="grid gap-12 md:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
           <div>
             <Link to="/" aria-label="Well Palm home" className="inline-flex rounded-xl text-primary-deep">
-              <Wordmark />
+              <Wordmark tagline={tagline} />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
               Care management in Nigeria. A named coordinator, their own doctor by video or phone

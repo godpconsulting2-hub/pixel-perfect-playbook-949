@@ -1,29 +1,29 @@
 import { cn } from "@/lib/utils";
 
-const LEAF = "M16 26C13.4 19.5 13.4 12.5 16 6c2.6 6.5 2.6 13.5 0 20Z";
-const LEAF_SHORT = "M16 26C14 20.5 14 15 16 10c2 5 2 10.5 0 16Z";
-
-/** The Well Palm mark: a small palm fan. Decorative; the wordmark carries the name. */
-export function PalmMark({ className }: { className?: string }) {
+/** The Well Palm mark: a heart with a medical cross, held in an open hand. Decorative; the wordmark carries the name. */
+export function LogoMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={cn("size-9", className)}>
-      <rect width="32" height="32" rx="9" className="fill-primary" />
-      <g className="fill-mint">
-        <path d={LEAF} />
-        <path d={LEAF} transform="rotate(-34 16 26)" />
-        <path d={LEAF} transform="rotate(34 16 26)" />
-        <path d={LEAF_SHORT} transform="rotate(-66 16 26)" />
-        <path d={LEAF_SHORT} transform="rotate(66 16 26)" />
-      </g>
-    </svg>
+    <img
+      src="/logo-mark.svg"
+      alt=""
+      aria-hidden="true"
+      width={990}
+      height={680}
+      className={cn("h-10 w-auto shrink-0", className)}
+    />
   );
 }
 
-export function Wordmark({ className }: { className?: string }) {
+export function Wordmark({ className, tagline }: { className?: string; tagline?: string }) {
   return (
     <span className={cn("flex items-center gap-2.5", className)}>
-      <PalmMark />
-      <span className="text-lg font-semibold tracking-tight">Well Palm</span>
+      <LogoMark />
+      <span className="flex flex-col leading-tight">
+        <span className="text-lg font-semibold tracking-tight">Well Palm</span>
+        {tagline ? (
+          <span className="text-xs font-medium text-muted-foreground">{tagline}</span>
+        ) : null}
+      </span>
     </span>
   );
 }
